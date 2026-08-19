@@ -1055,7 +1055,14 @@
     menu.setAttribute("aria-hidden", "true");
     backdrop.setAttribute("aria-hidden", "true");
 
+    const header = document.querySelector(".nav");
+    // ponytail: drawer sits under the floating header pill; measure it instead of hardcoding
+    const syncNavHeight = () => {
+      if (header) document.documentElement.style.setProperty("--nav-h", Math.round(Math.max(0, header.getBoundingClientRect().bottom)) + "px");
+    };
+
     const open = () => {
+      syncNavHeight();
       menu.classList.add("is-open");
       backdrop.classList.add("is-open");
       toggle.setAttribute("aria-expanded", "true");
@@ -1085,6 +1092,10 @@
     });
 
     backdrop.addEventListener("click", close);
+
+    window.addEventListener("resize", () => {
+      if (menu.classList.contains("is-open")) syncNavHeight();
+    });
 
     document.addEventListener("keydown", (e) => {
       if (e.key === "Escape" && menu.classList.contains("is-open")) close();
