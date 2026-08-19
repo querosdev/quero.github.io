@@ -170,6 +170,7 @@ button{font-family:inherit}
 
 .nav-toggle{
   display:none;
+  flex-direction: column;
   align-items:center;
   justify-content:center;
   inline-size: 46px;
