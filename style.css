@@ -1873,3 +1873,20 @@ input:focus-visible, select:focus-visible, textarea:focus-visible{
 /* ---- New project cards: system preview ---- */
 .system-preview-svg{ width:100%; height:100%; display:block; }
 .system-preview-svg text{ font-family: var(--font-sans); }
+
+/* ---- Product Hunt badge ---- */
+.ph-badge{
+  display:inline-flex;
+  margin-top: 16px;
+  border-radius: 12px;
+  transition: transform .4s var(--ease), filter .4s var(--ease);
+}
+.ph-badge img{ display:block; width:250px; max-width:100%; height:auto; }
+.ph-badge:hover{ transform: translateY(-2px); filter: brightness(1.06); }
+.ph-badge:focus-visible{ outline:2px solid var(--gold); outline-offset:4px; border-radius:12px; }
+.inline-actions .ph-badge{ margin-top:0; align-self:center; }
+@media (prefers-reduced-motion: reduce){ .ph-badge{ transition:none; } }
+
+@media (max-width: 760px){
+  .inline-actions .ph-badge{ grid-column:1 / -1; justify-content:center; }
+}
